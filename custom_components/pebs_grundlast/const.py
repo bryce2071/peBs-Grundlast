@@ -7,7 +7,7 @@ from dataclasses import dataclass
 DOMAIN = "pebs_grundlast"
 NAME = "peBs Grundlast"
 GERAET = "Grundlast"
-VERSION = "1.0.0"
+VERSION = "1.0.1"
 REPO = "https://github.com/bryce2071/peBs-Grundlast"
 
 SIGNAL_NEU = f"{DOMAIN}_neu"
@@ -85,7 +85,7 @@ FELDER: dict[str, Feld] = {
         Feld(MIN_NAECHTE, "zahl", standard=3, min=1, max=30, schritt=1),
         Feld(MAX_ABWEICHUNG, "zahl", standard=5, min=1, max=50, schritt=0.5, einheit="%"),
         Feld(STROMPREIS_ENTITAET, "entitaet", domain=("sensor", "input_number", "number")),
-        Feld(STROMPREIS, "zahl", standard=0.35, min=0, max=5, schritt=0.0001, einheit="€/kWh"),
+        Feld(STROMPREIS, "zahl", standard=0.35, min=0, max=5, schritt=0.001, einheit="€/kWh"),
         Feld(BEKANNTE, "entitaeten", geraeteklasse=LEISTUNG_ENERGIE),
     )
 }

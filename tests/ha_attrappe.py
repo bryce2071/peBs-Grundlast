@@ -285,6 +285,10 @@ class _Selektor:
                 raise ValueError(f"Selektor-Konfiguration mit None: {leer}")
             if "domain" in config and not config["domain"]:
                 raise ValueError("Leere Domain-Liste im EntitySelector")
+            schritt = config.get("step")
+            if schritt is not None and schritt != "any" and float(schritt) < 1e-3:
+                # HA: NumberSelector verlangt step >= 0.001 – sonst scheitert die Maske mit „400 Bad Request“
+                raise ValueError(f"Schrittweite {schritt} kleiner als 0.001")
         self.config = config
 
 
