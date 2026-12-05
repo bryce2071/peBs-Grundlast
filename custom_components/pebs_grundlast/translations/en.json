@@ -1,0 +1,176 @@
+{
+  "config": {
+    "step": {
+      "quellen": {
+        "title": "Measuring sources",
+        "description": "Where the house power comes from and which meter it is checked against. House load = grid import − export + inverters.",
+        "data": {
+          "quelle1_bezug": "Source 1: grid import (power)",
+          "quelle1_einspeisung": "Source 1: grid export (power)",
+          "quelle2_bezug": "Source 2: grid import (power)",
+          "quelle2_einspeisung": "Source 2: grid export (power)",
+          "wechselrichter": "Inverters (AC power)",
+          "referenz_bezug": "Reference meter (grid import, kWh)"
+        },
+        "data_description": {
+          "quelle1_bezug": "Instant power drawn from the grid in W, ideally from the utility meter (e.g. an optical reader). Used first while it measures plausibly.",
+          "quelle1_einspeisung": "Only needed if grid import does not go negative while exporting. Hardly matters at night.",
+          "quelle2_bezug": "Second source, e.g. the PV system's smart meter. Used when source 1 is not plausible.",
+          "quelle2_einspeisung": "Export power of the second source, if separate.",
+          "wechselrichter": "All inverters feeding the house. At night the battery supplies the house through the inverter.",
+          "referenz_bezug": "The utility meter. Every source is checked against it continuously. Without it the base load counts as unverified."
+        }
+      },
+      "ruhe": {
+        "title": "Quiet periods",
+        "description": "Only measured while heat pump, wallbox and large appliances are off.",
+        "data": {
+          "sperr_schalter": "Blocking signals",
+          "nachlauf_min": "Run-on after blocking signal",
+          "sperr_verbraucher": "Large consumers",
+          "schwelle_w": "Threshold for large consumers"
+        },
+        "data_description": {
+          "sperr_schalter": "While any of these is not off, nothing is measured – e.g. heat pump compressor, hot water, defrost. Unknown or unavailable counts as on.",
+          "nachlauf_min": "Minutes after switching off during which nothing is measured yet.",
+          "sperr_verbraucher": "Power or energy sensors, e.g. wallbox, heat pump, dryer, dishwasher. Above the threshold, 5 minutes before and after are skipped.",
+          "schwelle_w": "From this power on a large consumer counts as running."
+        }
+      },
+      "auswertung": {
+        "title": "Evaluation",
+        "description": "Measuring window, number of nights, check and electricity price.",
+        "data": {
+          "fenster_start": "Measuring window from",
+          "fenster_ende": "Measuring window until",
+          "min_ruhe_min": "Minimum quiet minutes per night",
+          "naechte": "Nights for the median",
+          "min_naechte": "Minimum valid nights",
+          "max_abweichung": "Allowed deviation from the reference meter",
+          "strompreis_entitaet": "Electricity price from entity",
+          "strompreis": "Electricity price",
+          "bekannte_geraete": "Separately metered always-on devices"
+        },
+        "data_description": {
+          "fenster_start": "Start of the nightly window. If it is after the end (e.g. 23), the window starts the evening before.",
+          "fenster_ende": "End of the window. Evaluated 20 minutes later and then every 6 hours.",
+          "min_ruhe_min": "With less quiet time the night does not count.",
+          "naechte": "The base load is the median of this many recent valid nights.",
+          "min_naechte": "Below this the base load shows no value.",
+          "max_abweichung": "A source deviating more counts as implausible (plus the meter's resolution).",
+          "strompreis_entitaet": "E.g. an input_number with the price in €/kWh.",
+          "strompreis": "Used when no entity is selected.",
+          "bekannte_geraete": "E.g. NAS, fridge, aquarium. Shows how much of the base load is known – and serves as a check: the house cannot use less than these devices together."
+        }
+      }
+    },
+    "error": {
+      "quelle_fehlt": "Please select at least the grid import of source 1.",
+      "fenster_leer": "Start and end of the window must differ."
+    },
+    "abort": {
+      "single_instance_allowed": "peBs Grundlast is already set up."
+    }
+  },
+  "options": {
+    "step": {
+      "init": {
+        "title": "peBs Grundlast",
+        "description": "What do you want to change?",
+        "menu_options": {
+          "quellen": "Measuring sources",
+          "ruhe": "Quiet periods",
+          "auswertung": "Evaluation"
+        }
+      },
+      "quellen": {
+        "title": "Measuring sources",
+        "description": "Where the house power comes from and which meter it is checked against. House load = grid import − export + inverters.",
+        "data": {
+          "quelle1_bezug": "Source 1: grid import (power)",
+          "quelle1_einspeisung": "Source 1: grid export (power)",
+          "quelle2_bezug": "Source 2: grid import (power)",
+          "quelle2_einspeisung": "Source 2: grid export (power)",
+          "wechselrichter": "Inverters (AC power)",
+          "referenz_bezug": "Reference meter (grid import, kWh)"
+        },
+        "data_description": {
+          "quelle1_bezug": "Instant power drawn from the grid in W, ideally from the utility meter (e.g. an optical reader). Used first while it measures plausibly.",
+          "quelle1_einspeisung": "Only needed if grid import does not go negative while exporting. Hardly matters at night.",
+          "quelle2_bezug": "Second source, e.g. the PV system's smart meter. Used when source 1 is not plausible.",
+          "quelle2_einspeisung": "Export power of the second source, if separate.",
+          "wechselrichter": "All inverters feeding the house. At night the battery supplies the house through the inverter.",
+          "referenz_bezug": "The utility meter. Every source is checked against it continuously. Without it the base load counts as unverified."
+        }
+      },
+      "ruhe": {
+        "title": "Quiet periods",
+        "description": "Only measured while heat pump, wallbox and large appliances are off.",
+        "data": {
+          "sperr_schalter": "Blocking signals",
+          "nachlauf_min": "Run-on after blocking signal",
+          "sperr_verbraucher": "Large consumers",
+          "schwelle_w": "Threshold for large consumers"
+        },
+        "data_description": {
+          "sperr_schalter": "While any of these is not off, nothing is measured – e.g. heat pump compressor, hot water, defrost. Unknown or unavailable counts as on.",
+          "nachlauf_min": "Minutes after switching off during which nothing is measured yet.",
+          "sperr_verbraucher": "Power or energy sensors, e.g. wallbox, heat pump, dryer, dishwasher. Above the threshold, 5 minutes before and after are skipped.",
+          "schwelle_w": "From this power on a large consumer counts as running."
+        }
+      },
+      "auswertung": {
+        "title": "Evaluation",
+        "description": "Measuring window, number of nights, check and electricity price.",
+        "data": {
+          "fenster_start": "Measuring window from",
+          "fenster_ende": "Measuring window until",
+          "min_ruhe_min": "Minimum quiet minutes per night",
+          "naechte": "Nights for the median",
+          "min_naechte": "Minimum valid nights",
+          "max_abweichung": "Allowed deviation from the reference meter",
+          "strompreis_entitaet": "Electricity price from entity",
+          "strompreis": "Electricity price",
+          "bekannte_geraete": "Separately metered always-on devices"
+        },
+        "data_description": {
+          "fenster_start": "Start of the nightly window. If it is after the end (e.g. 23), the window starts the evening before.",
+          "fenster_ende": "End of the window. Evaluated 20 minutes later and then every 6 hours.",
+          "min_ruhe_min": "With less quiet time the night does not count.",
+          "naechte": "The base load is the median of this many recent valid nights.",
+          "min_naechte": "Below this the base load shows no value.",
+          "max_abweichung": "A source deviating more counts as implausible (plus the meter's resolution).",
+          "strompreis_entitaet": "E.g. an input_number with the price in €/kWh.",
+          "strompreis": "Used when no entity is selected.",
+          "bekannte_geraete": "E.g. NAS, fridge, aquarium. Shows how much of the base load is known – and serves as a check: the house cannot use less than these devices together."
+        }
+      }
+    },
+    "error": {
+      "quelle_fehlt": "Please select at least the grid import of source 1.",
+      "fenster_leer": "Start and end of the window must differ."
+    }
+  },
+  "entity": {
+    "sensor": {
+      "qualitaet": {
+        "name": "Measurement quality",
+        "state": {
+          "gut": "Good",
+          "ungeprueft": "Unverified",
+          "wenig_daten": "Not enough data",
+          "unplausibel": "Source implausible",
+          "keine_leistung": "Source reports no power",
+          "keine_daten": "Source without values",
+          "ausstehend": "Pending"
+        }
+      }
+    }
+  },
+  "services": {
+    "auswerten": {
+      "name": "Re-evaluate base load",
+      "description": "Re-evaluates the nights of the last 10 days, checks the sources and returns the result."
+    }
+  }
+}

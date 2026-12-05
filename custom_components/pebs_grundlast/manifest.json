@@ -1,0 +1,18 @@
+{
+  "domain": "pebs_grundlast",
+  "name": "peBs Grundlast",
+  "codeowners": [
+    "@bryce2071"
+  ],
+  "config_flow": true,
+  "dependencies": [
+    "recorder"
+  ],
+  "documentation": "https://github.com/bryce2071/peBs-Grundlast",
+  "integration_type": "service",
+  "iot_class": "calculated",
+  "issue_tracker": "https://github.com/bryce2071/peBs-Grundlast/issues",
+  "requirements": [],
+  "single_config_entry": true,
+  "version": "1.0.0"
+}

@@ -1,0 +1,176 @@
+{
+  "config": {
+    "step": {
+      "quellen": {
+        "title": "Messquellen",
+        "description": "Woher die Leistung des Hauses kommt und gegen welchen Zähler sie geprüft wird. Hauslast = Netzbezug − Einspeisung + Wechselrichter.",
+        "data": {
+          "quelle1_bezug": "Quelle 1: Netzbezug (Leistung)",
+          "quelle1_einspeisung": "Quelle 1: Einspeisung (Leistung)",
+          "quelle2_bezug": "Quelle 2: Netzbezug (Leistung)",
+          "quelle2_einspeisung": "Quelle 2: Einspeisung (Leistung)",
+          "wechselrichter": "Wechselrichter (AC-Leistung)",
+          "referenz_bezug": "Referenzzähler (Netzbezug, kWh)"
+        },
+        "data_description": {
+          "quelle1_bezug": "Momentanleistung vom Netz in W, am besten vom offiziellen Zähler (z. B. Lesekopf). Wird zuerst verwendet, wenn sie plausibel misst.",
+          "quelle1_einspeisung": "Nur nötig, wenn der Netzbezug bei Einspeisung nicht negativ wird. Nachts spielt sie kaum eine Rolle.",
+          "quelle2_bezug": "Zweite Quelle, z. B. das Smartmeter der PV-Anlage. Wird genommen, wenn Quelle 1 nicht plausibel misst.",
+          "quelle2_einspeisung": "Einspeiseleistung der zweiten Quelle, falls getrennt.",
+          "wechselrichter": "Alle Wechselrichter, die Strom ins Haus geben. Nachts liefert der Akku über den Wechselrichter – sonst fehlte dieser Teil der Grundlast.",
+          "referenz_bezug": "Der offizielle Zähler. Gegen ihn wird jede Quelle laufend geprüft. Ohne ihn gilt die Grundlast als „ungeprüft“."
+        }
+      },
+      "ruhe": {
+        "title": "Ruhezeiten",
+        "description": "Gemessen wird nur, wenn Wärmepumpe, Wallbox und große Geräte aus sind.",
+        "data": {
+          "sperr_schalter": "Sperrsignale",
+          "nachlauf_min": "Nachlauf nach Sperrsignal",
+          "sperr_verbraucher": "Große Verbraucher",
+          "schwelle_w": "Schwelle für große Verbraucher"
+        },
+        "data_description": {
+          "sperr_schalter": "Solange eines davon nicht „aus“ ist, wird nicht gemessen – z. B. Verdichter der Wärmepumpe, Warmwasser, Abtauen. Unbekannt oder nicht verfügbar zählt wie „an“.",
+          "nachlauf_min": "So viele Minuten nach dem Ausschalten wird noch nicht gemessen (Pumpen laufen nach).",
+          "sperr_verbraucher": "Leistung oder Energiezähler, z. B. Wallbox, Wärmepumpe, Trockner, Spülmaschine. Liegt einer über der Schwelle, wird 5 Minuten davor bis 5 Minuten danach nicht gemessen.",
+          "schwelle_w": "Ab dieser Leistung gilt ein großer Verbraucher als eingeschaltet."
+        }
+      },
+      "auswertung": {
+        "title": "Auswertung",
+        "description": "Messfenster, Anzahl der Nächte, Prüfung und Strompreis.",
+        "data": {
+          "fenster_start": "Messfenster von",
+          "fenster_ende": "Messfenster bis",
+          "min_ruhe_min": "Mindestens ruhige Minuten je Nacht",
+          "naechte": "Nächte für den Median",
+          "min_naechte": "Mindestens gültige Nächte",
+          "max_abweichung": "Erlaubte Abweichung zum Referenzzähler",
+          "strompreis_entitaet": "Strompreis aus Entität",
+          "strompreis": "Strompreis",
+          "bekannte_geraete": "Einzeln gemessene Dauerverbraucher"
+        },
+        "data_description": {
+          "fenster_start": "Beginn des nächtlichen Messfensters. Liegt er nach dem Ende (z. B. 23 Uhr), beginnt das Fenster am Vorabend.",
+          "fenster_ende": "Ende des Messfensters. Ausgewertet wird jeweils 20 Minuten danach und dann alle 6 Stunden.",
+          "min_ruhe_min": "Weniger ruhige Zeit im Fenster: die Nacht zählt nicht.",
+          "naechte": "Die Grundlast ist der Median der letzten so vielen gültigen Nächte.",
+          "min_naechte": "Darunter zeigt die Grundlast keinen Wert.",
+          "max_abweichung": "Weicht eine Quelle stärker ab, gilt sie als unplausibel (dazu kommt die Auflösung des Zählers).",
+          "strompreis_entitaet": "Z. B. ein input_number mit dem Arbeitspreis in €/kWh.",
+          "strompreis": "Wird genommen, wenn keine Entität gewählt ist.",
+          "bekannte_geraete": "Z. B. NAS, Kühlschrank, Aquarium. Zeigt, wie viel der Grundlast bekannt ist – und dient als Probe: Das Haus kann nicht weniger brauchen als diese Geräte zusammen."
+        }
+      }
+    },
+    "error": {
+      "quelle_fehlt": "Bitte mindestens den Netzbezug von Quelle 1 wählen.",
+      "fenster_leer": "Beginn und Ende des Messfensters dürfen nicht gleich sein."
+    },
+    "abort": {
+      "single_instance_allowed": "peBs Grundlast ist schon eingerichtet."
+    }
+  },
+  "options": {
+    "step": {
+      "init": {
+        "title": "peBs Grundlast",
+        "description": "Was möchtest du einstellen?",
+        "menu_options": {
+          "quellen": "Messquellen",
+          "ruhe": "Ruhezeiten",
+          "auswertung": "Auswertung"
+        }
+      },
+      "quellen": {
+        "title": "Messquellen",
+        "description": "Woher die Leistung des Hauses kommt und gegen welchen Zähler sie geprüft wird. Hauslast = Netzbezug − Einspeisung + Wechselrichter.",
+        "data": {
+          "quelle1_bezug": "Quelle 1: Netzbezug (Leistung)",
+          "quelle1_einspeisung": "Quelle 1: Einspeisung (Leistung)",
+          "quelle2_bezug": "Quelle 2: Netzbezug (Leistung)",
+          "quelle2_einspeisung": "Quelle 2: Einspeisung (Leistung)",
+          "wechselrichter": "Wechselrichter (AC-Leistung)",
+          "referenz_bezug": "Referenzzähler (Netzbezug, kWh)"
+        },
+        "data_description": {
+          "quelle1_bezug": "Momentanleistung vom Netz in W, am besten vom offiziellen Zähler (z. B. Lesekopf). Wird zuerst verwendet, wenn sie plausibel misst.",
+          "quelle1_einspeisung": "Nur nötig, wenn der Netzbezug bei Einspeisung nicht negativ wird. Nachts spielt sie kaum eine Rolle.",
+          "quelle2_bezug": "Zweite Quelle, z. B. das Smartmeter der PV-Anlage. Wird genommen, wenn Quelle 1 nicht plausibel misst.",
+          "quelle2_einspeisung": "Einspeiseleistung der zweiten Quelle, falls getrennt.",
+          "wechselrichter": "Alle Wechselrichter, die Strom ins Haus geben. Nachts liefert der Akku über den Wechselrichter – sonst fehlte dieser Teil der Grundlast.",
+          "referenz_bezug": "Der offizielle Zähler. Gegen ihn wird jede Quelle laufend geprüft. Ohne ihn gilt die Grundlast als „ungeprüft“."
+        }
+      },
+      "ruhe": {
+        "title": "Ruhezeiten",
+        "description": "Gemessen wird nur, wenn Wärmepumpe, Wallbox und große Geräte aus sind.",
+        "data": {
+          "sperr_schalter": "Sperrsignale",
+          "nachlauf_min": "Nachlauf nach Sperrsignal",
+          "sperr_verbraucher": "Große Verbraucher",
+          "schwelle_w": "Schwelle für große Verbraucher"
+        },
+        "data_description": {
+          "sperr_schalter": "Solange eines davon nicht „aus“ ist, wird nicht gemessen – z. B. Verdichter der Wärmepumpe, Warmwasser, Abtauen. Unbekannt oder nicht verfügbar zählt wie „an“.",
+          "nachlauf_min": "So viele Minuten nach dem Ausschalten wird noch nicht gemessen (Pumpen laufen nach).",
+          "sperr_verbraucher": "Leistung oder Energiezähler, z. B. Wallbox, Wärmepumpe, Trockner, Spülmaschine. Liegt einer über der Schwelle, wird 5 Minuten davor bis 5 Minuten danach nicht gemessen.",
+          "schwelle_w": "Ab dieser Leistung gilt ein großer Verbraucher als eingeschaltet."
+        }
+      },
+      "auswertung": {
+        "title": "Auswertung",
+        "description": "Messfenster, Anzahl der Nächte, Prüfung und Strompreis.",
+        "data": {
+          "fenster_start": "Messfenster von",
+          "fenster_ende": "Messfenster bis",
+          "min_ruhe_min": "Mindestens ruhige Minuten je Nacht",
+          "naechte": "Nächte für den Median",
+          "min_naechte": "Mindestens gültige Nächte",
+          "max_abweichung": "Erlaubte Abweichung zum Referenzzähler",
+          "strompreis_entitaet": "Strompreis aus Entität",
+          "strompreis": "Strompreis",
+          "bekannte_geraete": "Einzeln gemessene Dauerverbraucher"
+        },
+        "data_description": {
+          "fenster_start": "Beginn des nächtlichen Messfensters. Liegt er nach dem Ende (z. B. 23 Uhr), beginnt das Fenster am Vorabend.",
+          "fenster_ende": "Ende des Messfensters. Ausgewertet wird jeweils 20 Minuten danach und dann alle 6 Stunden.",
+          "min_ruhe_min": "Weniger ruhige Zeit im Fenster: die Nacht zählt nicht.",
+          "naechte": "Die Grundlast ist der Median der letzten so vielen gültigen Nächte.",
+          "min_naechte": "Darunter zeigt die Grundlast keinen Wert.",
+          "max_abweichung": "Weicht eine Quelle stärker ab, gilt sie als unplausibel (dazu kommt die Auflösung des Zählers).",
+          "strompreis_entitaet": "Z. B. ein input_number mit dem Arbeitspreis in €/kWh.",
+          "strompreis": "Wird genommen, wenn keine Entität gewählt ist.",
+          "bekannte_geraete": "Z. B. NAS, Kühlschrank, Aquarium. Zeigt, wie viel der Grundlast bekannt ist – und dient als Probe: Das Haus kann nicht weniger brauchen als diese Geräte zusammen."
+        }
+      }
+    },
+    "error": {
+      "quelle_fehlt": "Bitte mindestens den Netzbezug von Quelle 1 wählen.",
+      "fenster_leer": "Beginn und Ende des Messfensters dürfen nicht gleich sein."
+    }
+  },
+  "entity": {
+    "sensor": {
+      "qualitaet": {
+        "name": "Messqualität",
+        "state": {
+          "gut": "Gut",
+          "ungeprueft": "Ungeprüft",
+          "wenig_daten": "Zu wenig Daten",
+          "unplausibel": "Messquelle unplausibel",
+          "keine_leistung": "Quelle liefert keine Leistung",
+          "keine_daten": "Quelle ohne Werte",
+          "ausstehend": "Ausstehend"
+        }
+      }
+    }
+  },
+  "services": {
+    "auswerten": {
+      "name": "Grundlast neu auswerten",
+      "description": "Wertet die Nächte der letzten 10 Tage neu aus und prüft die Quellen. Gibt das Ergebnis zurück."
+    }
+  }
+}
