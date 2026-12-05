@@ -7,7 +7,7 @@ from dataclasses import dataclass
 DOMAIN = "pebs_grundlast"
 NAME = "peBs Grundlast"
 GERAET = "Grundlast"
-VERSION = "1.0.2"
+VERSION = "1.0.3"
 REPO = "https://github.com/bryce2071/peBs-Grundlast"
 
 SIGNAL_NEU = f"{DOMAIN}_neu"

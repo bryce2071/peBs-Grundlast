@@ -130,14 +130,30 @@ def test_quellenpruefung_ohne_referenz_und_bei_wenig_netzbezug():
     assert p["status"] == A.UNENTSCHIEDEN and p["stunden"] == 168
 
 
-def test_quellenpruefung_nimmt_kuerzeren_zeitraum_wenn_quelle_neu_ist():
+def test_quellenpruefung_ab_dem_ersten_wert_einer_neuen_quelle():
     haus = T.bauen(JETZT, grund=200, kuehl=0, wp_last=0, wallbox=False)
     r = T.reihen(haus)
     seit = JETZT.timestamp() - 30 * 3600  # Entität erst seit 30 Stunden aktiv
     r[T.Q1] = {t: w for t, w in r[T.Q1].items() if t >= seit}
     p = A.pruefen((T.Q1,), T.REF, r, JETZT, 0.05)
-    # 200 W: 24 h = 4,8 kWh reicht nicht; 48 h hätte zu wenig Abdeckung → beim 24-h-Zeitraum bleiben
-    assert p["status"] == A.UNENTSCHIEDEN and p["stunden"] == 24
+    # 200 W: 30 h = 6 kWh reicht nicht für ein Urteil – aber geprüft wird nur ab dem ersten Wert, nicht „keine Daten“
+    assert p["status"] == A.UNENTSCHIEDEN and p["stunden"] == 30
+    # frisch freigeschalteter Lesekopf im Winter (Wärmepumpe läuft): nach 10 Stunden genug Netzbezug für ein Urteil
+    haus = T.bauen(JETZT)
+    r = T.reihen(haus)
+    seit = JETZT.timestamp() - 10 * 3600
+    r[T.Q1] = {t: w for t, w in r[T.Q1].items() if t >= seit}
+    p = A.pruefen((T.Q1,), T.REF, r, JETZT, 0.05)
+    assert p["status"] == A.OK and p["stunden"] == 10 and p["referenz_kwh"] >= 20
+
+
+def test_quelle_faellt_aus_bleibt_keine_daten():
+    haus = T.bauen(JETZT)
+    r = T.reihen(haus)
+    bis = JETZT.timestamp() - 10 * 3600  # seit 10 Stunden keine Werte mehr
+    r[T.Q1] = {t: w for t, w in r[T.Q1].items() if t < bis}
+    p = A.pruefen((T.Q1,), T.REF, r, JETZT, 0.05)
+    assert p["status"] == A.KEINE_DATEN and p["referenz_kwh"] > 20
 
 
 def _naechte(haus: T.Haus, e: A.Einstellung, tage: int = 9) -> list[dict]:

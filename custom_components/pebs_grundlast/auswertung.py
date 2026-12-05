@@ -272,6 +272,10 @@ def pruefen(
     quellen = [reihen.get(eid) or {} for eid in bezug]
     ende = bis.timestamp()
     grenze = frueheste.timestamp() if frueheste else None
+    # Eine Quelle, die es erst seit kurzem gibt (z. B. Lesekopf gerade freigeschaltet), ab ihrem ersten Wert prüfen
+    if quellen and all(quellen):
+        erster = max(min(q) for q in quellen)
+        grenze = erster if grenze is None else max(grenze, erster)
     ergebnis: dict[str, Any] | None = None
     for stunden in PRUEF_STUNDEN:
         start = ende - stunden * 3600
@@ -279,12 +283,13 @@ def pruefen(
         if am_anfang:
             start = grenze  # type: ignore[assignment]
         mit_ref = mit_beiden = 0
-        e_quelle = e_ref = 0.0
+        e_quelle = e_ref = e_ref_alle = 0.0
         for t in abschnitte(start, ende):
             r = ref.get(t)
             if r is None:
                 continue
             mit_ref += 1
+            e_ref_alle += max(0.0, r)
             werte = [q.get(t) for q in quellen]
             if any(x is None for x in werte):
                 continue
@@ -295,8 +300,8 @@ def pruefen(
         if mit_ref and abdeckung < MIN_ABDECKUNG:
             if ergebnis is None:
                 # schon im kürzesten Zeitraum fehlen die Werte der Quelle
-                return {"status": KEINE_DATEN, "stunden": stunden, "abdeckung": round(abdeckung, 3),
-                        "referenz_kwh": round(e_ref * KWH_JE_W_ABSCHNITT, 2)}
+                return {"status": KEINE_DATEN, "stunden": round((ende - start) / 3600), "abdeckung": round(abdeckung, 3),
+                        "referenz_kwh": round(e_ref_alle * KWH_JE_W_ABSCHNITT, 2)}
             break  # weiter zurück fehlen Werte (z. B. Entität erst seit kurzem aktiv): beim letzten Zeitraum bleiben
         ergebnis = {
             "status": UNENTSCHIEDEN,
