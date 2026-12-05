@@ -432,6 +432,8 @@ def zusammenfassen(
         verlauf.append({
             "datum": n["datum"],
             "w": eintrag.get("w"),
+            # was jede Quelle in dieser Nacht gemessen hat – auch eine unplausible, zum Vergleich
+            "quellen": {q.name: ((n.get("quellen") or {}).get(q.key) or {}).get("w") for q in e.quellen},
             "minuten": eintrag.get("minuten", 0),
             "ruhe_minuten": n.get("ruhe_minuten", 0),
             "status": wirksamer_status(sortiert, zeige.key, _datum(n["datum"])) if zeige else None,
@@ -485,7 +487,9 @@ def quellen_text(q: Quelle, p: dict[str, Any]) -> str | None:
                 f"gezählt hat. Bei einem Lesekopf am Stromzähler fehlt meist die PIN-Freischaltung "
                 "(am Zähler „PIN oFF“ und „InF on“), erst dann sendet er die Momentanleistung.")
     if s == KEINE_DATEN:
-        return f"{q.name} liefert keine Werte – ist die Entität aktiviert und erreichbar?"
+        return (f"{q.name} liefert keine Werte. Ist die Entität aktiviert und erreichbar? Bei einem Lesekopf am "
+                "Stromzähler fehlt meist die PIN-Freischaltung (am Zähler „PIN oFF“ und „InF on“) – ohne sie sendet "
+                "der Zähler keine Momentanleistung.")
     return None
 
 

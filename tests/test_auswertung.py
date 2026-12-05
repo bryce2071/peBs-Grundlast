@@ -194,6 +194,9 @@ def test_ohne_plausible_quelle_kein_wert(f1, qualitaet, text):
     assert erg["wert_w"] is None and erg["qualitaet"] == qualitaet
     assert text in erg["hinweis"] and "Fronius weicht" in erg["hinweis"]
     assert erg["letzte_nacht"]["status"] in A.SCHLECHT
+    # der Verlauf zeigt trotzdem, was jede Quelle gemessen hätte
+    soll = T.erwartet_nacht(NACHT)[0]
+    assert erg["letzte_nacht"]["quellen"]["Fronius"] == pytest.approx(soll * 0.55, abs=0.2)
 
 
 def test_wenig_daten_und_ausstehend():
