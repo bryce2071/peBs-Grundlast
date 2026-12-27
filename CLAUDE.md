@@ -147,17 +147,21 @@ Drei Schritte, später im Optionsmenü einzeln zu ändern:
   - Knopf: seit 27.12.2026 `custom:pebs-aktualisieren-knopf` (Titel „Auswertung“, Knopf „Neu auswerten“, Ziel
     `button.grundlast_neu_auswerten`, Zeit aus `letzte_auswertung` von `sensor.grundlast`, `warten: 60`) statt der
     früheren Shortcut-Karte.
+  - Ganz unten (seit 28.12.2026, Wunsch des Nutzers): Markdown-Karte mit der zugeklappten Erklärung „ℹ️ So funktioniert
+    die Grundlast-Messung“ (`<details>`) – was die Grundlast ist, wie gemessen und gegen den offiziellen Zähler geprüft
+    wird, die Messqualitäten mit dem, was zu tun ist (PIN, Elektriker), wann ausgewertet wird und wo der Wert noch
+    steht. Das Messfenster liest sie aus dem Attribut `fenster`, die übrigen Zahlen (10 Minuten Nachlauf, 30 Minuten
+    Ruhe, 7 bzw. 3 Nächte, 5 %) stehen fest im Text – ändern sich Einstellungen oder Rechnung, dort mitziehen.
   - Die Kachel „Grundlast nachts“ der Hausanalyse unter „Kennzahlen“ (`sensor.hausanalyse_kennzahl_grundlast`) blieb.
 - peBs Hausanalyse ab 1.7.0: nimmt den geprüften Wert statt ihrer eigenen Nachtrechnung; misst die Quelle unsicher, zeigt
-  sie „unsicher“ und den Hinweis „Grundlast: Messung unsicher“ (dort in der CLAUDE.md beschrieben).
+  sie „unsicher“ und den Hinweis „Grundlast: Messung unsicher“ (dort in der CLAUDE.md beschrieben). Ihre Karte erklärt
+  das seit 1.25.2 unter „Wichtig zu wissen“ und verweist auf die Erklärung in der Dashboard-Gruppe.
 - Jahresbilanz-Karte („peBs Jahresbilanz Strom“, `www/peBs-jahresbilanz-card/peBs-jahresbilanz-card.js`, Version 1.2.0,
   ohne GitHub-Repo; Dashboard „Haus“, Tab „Energie“): soll den geprüften Wert übernehmen, sobald es einen gibt – Stand
   28.12.2026 noch offen. Sie rechnet bisher selbst: „Grundlast (ungemessen)“ = mittlerer Rest nachts
   (`grundlast_nacht`, Standard 1–5 Uhr) je Monat, der keinem gemessenen Gerät gehört – ohne die einzeln gemessenen
   Dauerläufer. Beim Umstellen deshalb nicht den Gesamtwert nehmen, sondern den Rest ohne die in der Karte gemessenen
   Geräte (`unbekannt_w`, wenn `bekannte_geraete` dieselben Geräte enthält).
-- Zugeklappte Erklärungen („So funktioniert's“) gibt es noch nicht – weder in der Dashboard-Gruppe noch in der Karte der
-  Hausanalyse.
 
 ## Stand der Messung beim Nutzer
 
