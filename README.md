@@ -7,6 +7,9 @@ Bereitschaft der Wärmepumpe) – **zuverlässig aus den ruhigen Nachtstunden**,
 *English: Measures a home's base load from quiet night hours (heat pump, wallbox and large appliances off), checks every
 power source against the utility meter and shows "unverified" instead of a wrong number. German UI.*
 
+> **Start von Home Assistant (ab 1.0.4):** Neu geholt wird erst, wenn Home Assistant fertig gestartet ist – so hält das
+> Einlesen den Start nicht auf. Ein paar Minuten danach ist alles aktuell.
+
 ## Wie gemessen wird
 
 1. **Messfenster** jede Nacht, Standard 0–5 Uhr, in 5-Minuten-Abschnitten aus der Statistik von Home Assistant.
