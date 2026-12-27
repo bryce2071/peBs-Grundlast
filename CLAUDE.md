@@ -164,11 +164,12 @@ Drei Schritte, später im Optionsmenü einzeln zu ändern:
 - 5.12.2026: noch kein geprüfter Wert, Messqualität `keine_daten`. Die FRITZ-Leistung liefert erst Werte, wenn am
   offiziellen Zähler die PIN eingegeben und „PIN oFF“ sowie „InF on“ eingestellt sind. Der Nutzer hat die PIN, die
   Eingabe mit der Taschenlampe klappte am 5.12.2026 noch nicht.
-- 5.12.2026: Das Fronius-Smartmeter misst rund 46 % zu wenig (Stromwandler falsch angeschlossen, Leistungsfaktor um
-  0,5) – unplausibel, seine Nachtwerte zählen nicht. Abhilfe nur durch einen Elektriker. In 7 von 10 Nächten waren
-  mindestens 30 Minuten ruhig.
+- 5.12.2026: Das Fronius-Smartmeter misst deutlich zu wenig (Stromwandler falsch angeschlossen) – unplausibel, seine
+  Nachtwerte zählen nicht. Abhilfe nur durch einen Elektriker. In den meisten Nächten gab es genug ruhige Minuten.
 - 28.12.2026: unverändert – `sensor.grundlast` leer, `keine_daten`; die FRITZ-Leistung liefert weiter keine Werte,
-  das Fronius-Smartmeter weicht um rund 41 % ab.
+  das Fronius-Smartmeter weicht weiter deutlich ab.
+- Genaue Messwerte bewusst nicht hier (Repo öffentlich, siehe „Veröffentlichung“) – aktuell stehen sie im Attribut
+  `hinweis` und in `quellen` von `sensor.grundlast_messqualitaet`.
 - Nach der PIN-Eingabe „Neu auswerten“ drücken. Die Prüfung der FRITZ-Quelle braucht mindestens 24 Stunden mit Werten,
   ein Wert erscheint nach 3 ruhigen Nächten mit Werten.
 
