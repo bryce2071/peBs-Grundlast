@@ -61,7 +61,7 @@ noch hat (meist 10 Tage). Jeder Nachtwert wird gespeichert, auch über die Aufbe
 
 ## Zusammen mit peBs Hausanalyse
 
-[peBs Hausanalyse](https://github.com/bryce2071/peBs-hausanalyse-live-ha) übernimmt ab Version 1.7.0 den geprüften Wert
+[peBs Hausanalyse](https://github.com/bryce2071/peBs-ha-live-hausanalysen) übernimmt ab Version 1.7.0 den geprüften Wert
 samt der einzeln gemessenen Geräte (Einstellung „Grundlast aus peBs Grundlast“, wird von selbst erkannt). Misst die
 Quelle falsch, zeigt sie statt einer Zahl den Hinweis „Grundlast: Messung unsicher“.
 
