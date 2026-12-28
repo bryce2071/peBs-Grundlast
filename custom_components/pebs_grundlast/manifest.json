@@ -8,11 +8,11 @@
   "dependencies": [
     "recorder"
   ],
-  "documentation": "https://github.com/bryce2071/peBs-Grundlast",
+  "documentation": "https://github.com/bryce2071/peBs-ha-grundlastberechnung",
   "integration_type": "service",
   "iot_class": "calculated",
-  "issue_tracker": "https://github.com/bryce2071/peBs-Grundlast/issues",
+  "issue_tracker": "https://github.com/bryce2071/peBs-ha-grundlastberechnung/issues",
   "requirements": [],
   "single_config_entry": true,
-  "version": "1.0.4"
+  "version": "1.0.5"
 }

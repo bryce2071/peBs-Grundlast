@@ -67,7 +67,7 @@ Quelle falsch, zeigt sie statt einer Zahl den Hinweis „Grundlast: Messung unsi
 
 ## Einrichtung
 
-Über den Marketplace (HACS) als benutzerdefiniertes Repository `bryce2071/peBs-Grundlast` (Integration) hinzufügen,
+Über den Marketplace (HACS) als benutzerdefiniertes Repository `bryce2071/peBs-ha-grundlastberechnung` (Integration) hinzufügen,
 installieren, Home Assistant neu starten, dann *Einstellungen → Geräte & Dienste → Integration hinzufügen → peBs Grundlast*.
 
 1. **Messquellen:** Netzbezug-Leistung von Quelle 1 (am besten der offizielle Zähler) und optional Quelle 2 (z. B. das
